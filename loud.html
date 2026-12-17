@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOUD 2026 | GOATracker</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0f1923; color: #ece8e1; line-height: 1.5; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: #ece8e1; }
+  h1 { font-size: 2.5rem; margin: 8px 0 0; }
+  h2 { margin: 48px 0 12px; border-left: 4px solid #ff4655; padding-left: 12px; }
+  h3 { margin: 0; }
+  .muted, small { color: #a9b0b6; }
+  .card { background: #17232e; border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2b3945; }
+  th { color: #a9b0b6; font-weight: 500; }
+  .track { position: relative; height: 10px; min-width: 120px; background: #243341; border-radius: 4px; margin-top: 4px; }
+  .fill { position: absolute; inset: 0 auto 0 0; background: #3987e5; border-radius: 0 4px 4px 0; }
+  .avg { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #ece8e1; }
+  .low { opacity: .4; }
+  .tabs { display: flex; gap: 8px; margin: 16px 0; }
+  .tabs button { background: #17232e; color: #ece8e1; border: 1px solid #2b3945; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  .tabs button.on { background: #ff4655; border-color: #ff4655; color: #0f1923; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .tile { background: #17232e; border-radius: 8px; padding: 12px; }
+  .tile b { display: block; font-size: 1.7rem; }
+  .player { display: grid; grid-template-columns: 330px 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 760px) { .player { grid-template-columns: 1fr; } }
+  .player ul { padding-left: 18px; margin: 8px 0; }
+  svg { width: 100%; max-width: 330px; display: block; margin: auto; }
+  svg text { fill: #a9b0b6; font-size: 11px; }
+  summary { cursor: pointer; color: #a9b0b6; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← GOATracker</a>
+  <h1>LOUD</h1>
+  <div class="muted">VCT Americas 2026 Stage 2 (runner-up) → Valorant Champions 2026 (champion) · 18 matches, 49 maps</div>
+
+  <h2>Key findings</h2>
+  <div class="card">
+    <ol>
+      <li><b>Summit defense is their best weapon.</b> They won 66% of 121 defense rounds. The average is 49%.</li>
+      <li><b>Ascent attack is their clearest hole.</b> They won 25% of 28 attack rounds (average 51%) and lost all 3 Ascent maps.</li>
+      <li><b>They fixed Haven between events.</b> 1–4 in Stage 2 without Viper. 3–0 at Champions with a Viper comp. Only 8 maps, so it could be partly luck, but it's the first VOD we should watch.</li>
+      <li><b>Opening duels swing their maps.</b> They won 20 of 25 maps (80%) when they got more first kills than first deaths, and 9 of 21 (43%) when they got fewer.</li>
+      <li><b>Pistols are not their secret.</b> They won 49% of pistols, and converted 90% of those wins into the next round, about the same as the league (88%).</li>
+    </ol>
+  </div>
+
+  <h2>Team</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card scroll">
+    <h3>Win rate by map and side</h3>
+    <small>Blue bar: LOUD's round win %. White line: average for that map and side across all four Stage 2 leagues + Champions. Faded: under 40 rounds, don't trust it much. Hover a bar to see its 95% confidence interval.</small>
+    <table>
+      <thead><tr><th>Map</th><th>Record</th><th>Attack</th><th>Defense</th></tr></thead>
+      <tbody id="maps"></tbody>
+    </table>
+  </div>
+  <div class="card scroll">
+    <h3>Map veto</h3>
+    <table><thead><tr><th>LOUD's picks</th><th>LOUD's bans</th></tr></thead><tbody id="vetoes"></tbody></table>
+  </div>
+  <div class="card scroll">
+    <h3>Agent compositions</h3>
+    <table><thead><tr><th>Map</th><th>Agents</th><th>Record</th></tr></thead><tbody id="comps"></tbody></table>
+  </div>
+
+  <h2>Players</h2>
+  <p class="muted">Radar = percentile against players in the same role (min. 8 maps), both events combined. Further out is better; 50 is the middle of the pack.</p>
+  <div id="players"></div>
+
+  <h2>Game plan: you face LOUD in a Bo3 tomorrow</h2>
+  <div class="card">
+    <ol>
+      <li><b>Ban Summit.</b> 8–3, their second most picked map, with that 66% defense.</li>
+      <li><b>Avoid giving them Sunset.</b> Their most picked map, 8–2.</li>
+      <li><b>Take them to Ascent if you can.</b> 0–3. Expect them to ban it: they did 8 times.</li>
+      <li><b>If not, Lotus or Haven, and prepare your defense.</b> They attack below average on both (45% and 42%). On Haven, prepare for the Viper comp.</li>
+      <li><b>Don't take dry duels with lukxo.</b> Use utility to move lukxo off their angle, and trade in pairs.</li>
+      <li><b>Look for first contact with tkzin.</b> tkzin has 173 first deaths against 149 first kills.</li>
+      <li><b>Don't isolate yourself against DaviH late in a round.</b> They survive a lot and won 26 clutches.</li>
+    </ol>
+  </div>
+
+  <h2>Limits</h2>
+  <div class="card">
+    <ul>
+      <li>49 maps is a small sample, and a single map's numbers are smaller still.</li>
+      <li>Win rates are not adjusted for opponent strength.</li>
+      <li>These are patterns, not causes. The data can't see positioning or utility, so the "why" needs VOD review.</li>
+      <li>Economy data covers regulation only (no overtime). Clutch numbers are clutches won; the data doesn't have clutches faced.</li>
+    </ul>
+    <small>Data: <a href="https://www.kaggle.com/datasets/ryanluong1/valorant-champion-tour-2021-2023-data">Valorant Champion Tour 2021-2026 Data</a> by Ryan Luong (MIT), originally from VLR.gg. Method: <code>analysis/loud.py</code>.</small>
+  </div>
+</main>
+
+<script src="loud-data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const pct = r => r.pct === null ? "–" : Math.round(r.pct) + "%";
+
+function side(r, avg) {
+  return `<div class="${r.n < 40 ? "low" : ""}" title="${r.won} of ${r.n} rounds. 95% range: ${r.lo}–${r.hi}%. Average: ${avg}%">
+    ${pct(r)} <small>(n=${r.n}, avg ${Math.round(avg)}%)</small>
+    <div class="track"><div class="fill" style="width:${r.pct}%"></div><div class="avg" style="left:${avg}%"></div></div>
+  </div>`;
+}
+function tile(label, r, unit, note) {
+  return `<div class="tile">${label}<b>${pct(r)}</b><small>${r.won} of ${r.n} ${unit}${note ? "<br>" + note : ""}</small></div>`;
+}
+function render(scope) {
+  const t = DATA.team[scope], L = DATA.league;
+  [...$("tabs").children].forEach(b => b.classList.toggle("on", b.textContent === scope));
+  $("tiles").innerHTML =
+    tile("Pistol rounds won", t.pistol, "pistols") +
+    tile("Round after a pistol win", t.conversion, "rounds", "league " + pct(L.conversion)) +
+    tile("Full-buy rounds won", t.buys["Full Buy"], "rounds", "league " + pct(L.buys["Full Buy"])) +
+    tile("Eco rounds won", t.buys["Eco"], "rounds", "league " + pct(L.buys["Eco"])) +
+    tile("Maps won, winning opening duels", t.duelsWon, "maps") +
+    tile("Maps won, losing opening duels", t.duelsLost, "maps") +
+    tile("Close maps won (within 3 rounds)", t.close, "maps");
+  $("maps").innerHTML = t.maps.map(m =>
+    `<tr><td>${m.map}</td><td>${m.wins}–${m.maps - m.wins}</td><td>${side(m.atk, m.avgAtk)}</td><td>${side(m.def, m.avgDef)}</td></tr>`).join("");
+  const list = a => (t.vetoes[a] || []).map(([m, n]) => `${m} × ${n}`).join("<br>") || "–";
+  $("vetoes").innerHTML = `<tr><td>${list("pick")}</td><td>${list("ban")}</td></tr>`;
+  $("comps").innerHTML = t.comps.map(c =>
+    `<tr><td>${c.map}</td><td>${c.agents}</td><td>${c.wins}–${c.played - c.wins}</td></tr>`).join("");
+}
+$("tabs").innerHTML = Object.keys(DATA.team).map(s => `<button>${s}</button>`).join("");
+$("tabs").onclick = e => { if (e.target.tagName === "BUTTON") render(e.target.textContent); };
+render("Both events");
+
+const notes = {
+  lukxo: { s: ["Best player on the team: top 2% rating among Sentinels", "Elite at opening kills (95th percentile)", "Good in losses too (1.03 rating)"],
+           w: ["Few assists (7th percentile)", "Ascent is their weak map (0.89, only 3 maps)"], p: "Use utility to force them off angles. Never peek them alone." },
+  erde:  { s: ["Above average almost everywhere: 80th percentile rating", "Stepped up at Champions (1.07 → 1.21)", "Plays both Omen and Sage at a high level"],
+           w: ["Most volatile player on the team", "1.29 rating in map wins, 0.85 in losses"], p: "They're a momentum player. Shut them down early and LOUD loses a lot." },
+  tkzin: { s: ["Solid damage (65th percentile)", "Improved at Champions (0.91 → 1.02)"],
+           w: ["More first deaths than first kills (173 vs. 149)", "Low survival (28th percentile)"], p: "They will come to you. Set up crossfires for their entry and trade them." },
+  DaviH: { s: ["Very hard to kill (95th percentile survival)", "Most clutches won on the team (26)", "Good assists (70th percentile)"],
+           w: ["Low damage (17th percentile)", "Rarely gets the opening kill (14th percentile)"], p: "Little threat early in a round, dangerous late. Find them before it's a 1v1." },
+  Darker:{ s: ["Excellent KAST (89th percentile): involved in most rounds", "Strong assists (84th percentile)"],
+           w: ["Below average rating and damage (38th percentile)", "Struggles on Haven (0.80) and Ascent (0.61, only 3 maps)"], p: "Their value is enabling others. Break their utility setup and take straight gunfights." },
+};
+
+function radar(p) {
+  const cx = 165, cy = 135, R = 90, N = p.radar.length;
+  const at = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const poly = f => p.radar.map((d, i) => at(i, f(d)).join(",")).join(" ");
+  let s = `<svg viewBox="0 0 330 270" role="img" aria-label="${p.name} percentile radar">`;
+  for (const g of [25, 50, 75, 100])
+    s += `<polygon points="${poly(() => R * g / 100)}" fill="none" stroke="${g === 50 ? "#52616e" : "#2b3945"}"/>`;
+  s += `<polygon points="${poly(d => R * d.pct / 100)}" fill="#3987e5" fill-opacity=".25" stroke="#3987e5" stroke-width="2" stroke-linejoin="round"/>`;
+  p.radar.forEach((d, i) => {
+    const [x, y] = at(i, R * d.pct / 100), [lx, ly] = at(i, R + 20);
+    const anchor = Math.abs(lx - cx) < 5 ? "middle" : lx > cx ? "start" : "end";
+    s += `<circle cx="${x}" cy="${y}" r="4" fill="#3987e5" stroke="#17232e" stroke-width="2"><title>${d.axis}: ${d.pct}th percentile</title></circle>`;
+    s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}">${d.axis}<tspan x="${lx}" dy="13" style="fill:#ece8e1">${d.pct}</tspan></text>`;
+  });
+  return s + "</svg>";
+}
+const split = (title, rows) => `<tr><th colspan="3">${title}</th></tr>` + rows.map(r =>
+  `<tr class="${r.maps < 5 ? "low" : ""}"><td>${r.name}</td><td>${r.maps} maps${r.maps < 5 ? " (not enough data)" : ""}</td><td>${r.rating.toFixed(2)}</td></tr>`).join("");
+
+$("players").innerHTML = [...DATA.players].sort((a, b) => b.all.rating - a.all.rating).map(p => {
+  const a = p.all, n = notes[p.name], li = xs => xs.map(x => `<li>${x}</li>`).join("");
+  return `<div class="card">
+    <div class="player">
+      ${radar(p)}
+      <div>
+        <h3>${p.name}</h3>
+        <div class="muted">${p.role} · compared with ${p.peers} players</div>
+        <div class="muted">Rating ${a.rating.toFixed(2)} · ACS ${Math.round(a.acs)} · ADR ${Math.round(a.adr)} · KAST ${Math.round(a.kast)}% · K/D ${a.kd.toFixed(2)}</div>
+        <b>Strengths</b><ul>${li(n.s)}</ul>
+        <b>Weaknesses</b><ul>${li(n.w)}</ul>
+        <b>How to play against them:</b> ${n.p}
+      </div>
+    </div>
+    <details><summary>Rating by event, map and agent</summary>
+      <div class="scroll"><table>${split("Event", p.byEvent)}${split("Result", p.byResult)}${split("Map", p.byMap)}${split("Agent", p.byAgent)}</table></div>
+    </details>
+  </div>`;
+}).join("");
+</script>
+</body>
+</html>
